@@ -1,8 +1,8 @@
 ;;;; btrfs.asd
 
-(asdf:defsystem #:btrfs
+(asdf:defsystem #:cl-btrfs
   :description "A libbtrfs wrapper"
-  :author "Iván Villagrasa <ivvil412@gmail.com>"
+  :author "Iván Villagrasa <ivvil412@shft.dev>"
   :license  "GPL-3.0-or-later"
   :version "0.0.1"
   :defsystem-depends-on (:cffi-grovel)

@@ -1,4 +1,4 @@
-(in-package #:btrfs)
+(in-package #:cl-btrfs)
 
 (define-condition btrfs-error (error)
   ((code

@@ -1,6 +1,6 @@
 ;;;; btrfs.lisp
 
-(in-package #:btrfs/c-lib)
+(in-package #:cl-btrfs/c-lib)
 
 (define-foreign-library libbtrfsutil
   (:unix (:default "libbtrfsutil"))

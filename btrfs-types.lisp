@@ -1,4 +1,4 @@
-(in-package #:btrfs/c-lib)
+(in-package #:cl-btrfs/c-lib)
 
 (include "btrfsutil.h")
 
