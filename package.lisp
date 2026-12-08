@@ -13,4 +13,10 @@
 
 (defpackage #:cl-btrfs
   (:use #:cl)
+  (:export #:btrfs-error
+           #:btrfs-error-code
+           #:btrfs-expect-ok
+           #:with-subvolume-iterator
+           #:next-subvolume
+           #:get-subvolumes)
   (:local-nicknames (:c :cl-btrfs/c-lib)))

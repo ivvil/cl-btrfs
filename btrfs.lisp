@@ -53,7 +53,7 @@
 		(:stop-iteration nil)
 		(otherwise (signal-err code))))))
 
-(defun get-subvoulmes (path &key (top 0) post-order)
+(defun get-subvolumes (path &key (top 0) post-order)
   (with-subvolume-iterator (i path :top top :post-order post-order)
 	(loop for (id subvol-path) = (multiple-value-list (next-subvolume i))
 		  while id

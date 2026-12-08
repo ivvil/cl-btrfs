@@ -35,16 +35,37 @@
         nativeLibs = with pkgs; [btrfs-progs.lib];
       };
 
-      sbcl' = (pkgs.sbcl.withOverrides (self: super: {"cl-btrfs" = btrfs-asdf;}))
+      btrfs-tests-asdf = btrfs-asdf.overrideLispAttrs (old: {
+        pname = "cl-btrfs-tests";
+        systems = ["cl-btrfs" "cl-btrfs/tests"];
+        lispLibs =
+          old.lispLibs
+          ++ (with pkgs.sbcl.pkgs; [
+            com_dot_inuoe_dot_jzon
+            fiveam
+          ]);
+      });
+
+      sbcl' =
+        (pkgs.sbcl.withOverrides (self: super: {
+          "cl-btrfs" = btrfs-asdf;
+        }))
         .withPackages (ps: [
-        ps."cl-btrfs"
-      ]);
+          ps."cl-btrfs"
+        ]);
+
+      sbcl-tests =
+        (pkgs.sbcl.withOverrides (self: super: {
+          "cl-btrfs/tests" = btrfs-tests-asdf;
+        }))
+          .withPackages (ps: [ps."cl-btrfs/tests"]);
     in {
       devShells.default = pkgs.mkShell {
         packages = with pkgs; [
           btrfs-progs
-          sbcl'
-          # sbcl
+          # sbcl'
+          # sbcl-tests
+          sbcl
         ];
 
         shellHook = ''
@@ -57,5 +78,15 @@
 
         default = cl-btrfs;
       };
+
+      checks.cl-btrfs-tests = pkgs.vmTools.runInLinuxVM (pkgs.runCommand "cl-btrfs-tests" {
+          nativeBuildInputs = [sbcl-tests];
+        } ''
+          sbcl --noinform --non-interactive \
+            --eval '(load (sb-ext:posix-getenv "ASDF"))' \
+            --eval '(asdf:load-system :cl-btrfs/tests)' \
+            --eval '(unless (fiveam:run! :cl-btrfs) (uiop:quit 1))'
+          touch "$out"
+        '');
     });
 }
