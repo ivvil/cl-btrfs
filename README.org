@@ -1,0 +1,7 @@
+* cl-btrfs
+
+A common lisp library to interface with ~libbtrfsutil~
+
+** About this library
+
+I'm still developing this, it needs some proper testing. Contributions are welcome. *Expect data loss*.
